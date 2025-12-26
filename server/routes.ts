@@ -45,18 +45,21 @@ export async function registerRoutes(
       slug: "art-of-slow-living",
       summary: "Reflections on finding peace in a busy world.",
       content: "In the quiet corners of our day, we find the moments that truly matter. The gentle steam rising from a cup of tea, the way the light filters through the leaves, the sound of rain against the windowpane. These are the anchors that hold us steady...",
+      coverImage: "/random_1766787556122.png",
     });
     await storage.createPost({
       title: "Coastal Dreams",
       slug: "coastal-dreams",
       summary: "A journey through the seaside villages of Japan.",
       content: "The salt air mingles with the scent of pine. Fishing boats bob gently in the harbor, their colors faded by the sun and sea. Here, time seems to move at the pace of the tides...",
+      coverImage: "/background_1766787540625.png",
     });
     await storage.createPost({
       title: "Watercolor Sketches",
       slug: "watercolor-sketches",
       summary: "My latest collection of daily observations.",
       content: "Capturing the world in washes of color is an exercise in letting go. Water has a mind of its own, and sometimes the most beautiful accidents happen when we stop trying to control every stroke...",
+      coverImage: "/foreground_1766787543571.png",
     });
   }
 
