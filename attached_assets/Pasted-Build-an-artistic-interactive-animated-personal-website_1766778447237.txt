@@ -1,0 +1,87 @@
+Build an artistic, interactive, animated personal website with a Japanese storybook / watercolor illustration aesthetic inspired by nostalgic children’s books and coastal village scenes. Use attached picture as background for home page and inspiration for vibe.
+
+OVERALL VIBE
+- Whimsical and playful but still elegant (not overly animated or loud)
+- Nostalgic, calm, storybook-like
+- Soft pastel palette (sea blue, sage green, blush pink, cream)
+- Subtle watercolor paper texture / grain
+- Organic, gentle motion (no sharp or mechanical animations)
+- The site should feel like you are moving through a living story
+
+TECH STACK
+- React + Vite
+- Framer Motion for animations
+- CSS + SVG animations where helpful
+- Intersection Observer for scroll-based animations
+- Fully responsive
+
+TYPOGRAPHY
+- Typewriter-style font (Courier Prime, Special Elite, or IBM Plex Mono)
+- Soft letter spacing
+- Clear hierarchy for headings vs body text
+
+GLOBAL THEME
+- Watercolor-style backgrounds throughout
+- Slow-moving clouds, waves, petals, or natural elements
+- Smooth page transitions using drifting white clouds or gentle ocean waves
+- Subtle parallax where appropriate
+
+HOME PAGE
+- Center my name: “Jessica Liu”
+- Name gently floats / breathes with a slow, calming animation
+- No traditional navbar
+
+NAVIGATION (CORE INTERACTION)
+- Create 4 small circular navigation buttons floating around my name like bubbles
+- Buttons:
+  - Home
+  - About Me
+  - Writings
+  - Contact
+- Navigation circles should:
+  - Slowly drift and softly orbit around my name
+  - Feel light and playful, like floating bubbles
+  - Respond subtly on hover (gentle scale, glow, ripple)
+  - Be clickable and intuitive
+
+PAGE TRANSITIONS
+- Clicking a navigation circle triggers a storybook-style transition
+- White clouds or waves sweep across the screen
+- Transition feels soft and magical, not abrupt
+- Next section fades in behind the animation
+
+NAVIGATION BEHAVIOR
+- Prefer soft scrolling transitions within the page when possible
+- Use page-level transitions only when needed
+
+ABOUT ME PAGE
+- Top section: a paragraph about me (use placeholder text)
+- Below: a vertical timeline that grows upward like a plant
+
+TIMELINE (KEY FEATURE)
+- Timeline represents many small moments rather than a few large milestones
+- The stem grows upward as the user scrolls
+- Leaves or nodes appear organically along the stem
+- Each node:
+  - Animates into view on scroll (fade + upward motion)
+  - Contains a short title and description
+- Motion should feel natural, like organic growth
+- Overall vibe: “follow me on my growth journey”
+
+WRITINGS PAGE
+- Minimal, literary layout
+- Feels like a typed manuscript or storybook page
+- Entries fade or gently float into view as the user scrolls
+
+CONTACT PAGE
+- Calm, simple layout
+- Subtle floating clouds, petals, or waves
+- Centered contact information and links
+
+POLISH
+- Use easing functions (ease-in-out, spring)
+- No harsh shadows or edges
+- Keep interactions intuitive and delightful
+- Write clean, readable code with comments explaining animation logic
+
+
