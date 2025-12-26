@@ -8,7 +8,6 @@ export const posts = pgTable("posts", {
   slug: text("slug").notNull().unique(),
   summary: text("summary").notNull(),
   content: text("content").notNull(),
-  imageUrl: text("image_url"),
   publishedAt: timestamp("published_at").defaultNow(),
 });
 

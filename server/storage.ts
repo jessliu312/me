@@ -13,6 +13,7 @@ export interface IStorage {
   getPosts(): Promise<Post[]>;
   getPostBySlug(slug: string): Promise<Post | undefined>;
   createMessage(message: InsertMessage): Promise<Message>;
+  // Seed method
   createPost(post: InsertPost): Promise<Post>;
 }
 
