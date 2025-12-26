@@ -1,68 +1,81 @@
-import { motion } from "framer-motion";
-import { TimelineItem } from "@/components/TimelineItem";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { Navigation } from "@/components/Navigation";
 import { PageTransition } from "@/components/PageTransition";
+import plant from "/plant.png";
+import random from "/random.png";
+
+const timelineEvents = [
+  { year: "1998", title: "The Beginning", description: "Born on a rainy Tuesday. My love for stories began with bedtime tales." },
+  { year: "2016", title: "First Sprout", description: "Started my creative journey in the digital arts, discovering the power of visual storytelling." },
+  { year: "2020", title: "In Bloom", description: "Launched my first major project, a digital anthology of local folklore." },
+  { year: "Present", title: "Growing", description: "Ever evolving, exploring the intersection of traditional aesthetics and modern tech." },
+];
 
 export default function About() {
+  const { scrollYProgress } = useScroll();
+  const stemHeight = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
+
   return (
     <PageTransition>
-      <div className="min-h-screen bg-cream pt-24 pb-20 px-4 md:px-8">
+      <div className="min-h-[200vh] bg-[#fdfaf5] pb-40">
         <Navigation />
         
-        <div className="max-w-4xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="text-center mb-20"
-          >
-            <h1 className="text-4xl md:text-5xl font-display font-bold mb-6 text-foreground/80">
-              My Journey
-            </h1>
-            <p className="font-typewriter text-muted-foreground max-w-2xl mx-auto leading-loose">
-              Like a seed planted in rich soil, my path has been one of steady growth, 
-              reaching towards the sunlight of creativity and connection.
+        <div className="max-w-4xl mx-auto pt-32 px-4">
+          <motion.div className="text-center mb-40">
+            <h1 className="text-6xl font-display font-black mb-8 text-foreground">My Journey</h1>
+            <p className="font-typewriter text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed italic">
+              "Every great forest begins with a single, determined seed."
             </p>
           </motion.div>
 
-          <div className="relative">
-            {/* The Stem/Timeline Line */}
-            <div className="absolute left-1/2 transform -translate-x-1/2 h-full w-1 bg-gradient-to-b from-primary/20 via-primary/40 to-primary/10 rounded-full" />
+          <div className="relative flex flex-col items-center">
+            {/* Growing Stalk (Plant.png) */}
+            <div className="absolute top-0 h-full w-4 overflow-hidden flex flex-col items-center">
+              <motion.div 
+                className="w-full flex flex-col"
+                style={{ height: stemHeight }}
+              >
+                {Array.from({ length: 10 }).map((_, i) => (
+                  <img key={i} src={plant} className="w-full h-auto object-cover" alt="stalk" />
+                ))}
+              </motion.div>
+            </div>
 
-            {/* Timeline Items */}
-            <TimelineItem
-              index={0}
-              year="1998"
-              title="The Beginning"
-              description="Born on a rainy Tuesday. My love for stories began with bedtime tales of dragons and distant moons."
-              align="left"
-            />
-            
-            <TimelineItem
-              index={1}
-              year="2016"
-              title="Leaving Home"
-              description="Packed my bags for university. Discovered the magic of code and how it could paint new worlds on a screen."
-              align="right"
-            />
-            
-            <TimelineItem
-              index={2}
-              year="2020"
-              title="First Creation"
-              description="Launched my first indie game. It wasn't perfect, but it was mine. A small world filled with my own characters."
-              align="left"
-            />
-
-            <TimelineItem
-              index={3}
-              year="Present"
-              title="Blooming"
-              description="Currently weaving digital tapestries. Exploring the intersection of art, technology, and human emotion."
-              align="right"
-            />
+            {/* Timeline Nodes */}
+            <div className="w-full space-y-[40vh] relative z-10">
+              {timelineEvents.map((event, i) => (
+                <TimelineNode key={i} event={event} index={i} />
+              ))}
+            </div>
           </div>
         </div>
+
+        {/* Flourishes */}
+        <img src={random} className="fixed bottom-10 right-10 w-40 opacity-20 pointer-events-none" alt="" />
+        <img src={random} className="fixed top-20 left-10 w-32 opacity-20 pointer-events-none rotate-180" alt="" />
       </div>
     </PageTransition>
+  );
+}
+
+function TimelineNode({ event, index }: { event: any, index: number }) {
+  return (
+    <motion.div 
+      className={`flex items-center w-full ${index % 2 === 0 ? "flex-row" : "flex-row-reverse"}`}
+      initial={{ opacity: 0, scale: 0.5 }}
+      whileInView={{ opacity: 1, scale: 1.2 }}
+      viewport={{ once: false, margin: "-100px" }}
+      transition={{ duration: 0.8, type: "spring" }}
+    >
+      <div className="w-1/2 px-12">
+        <div className="p-8 bg-white/40 backdrop-blur-xl border border-white/60 rounded-3xl shadow-2xl hover-elevate transition-all">
+          <span className="font-typewriter text-primary font-black text-2xl mb-2 block">{event.year}</span>
+          <h3 className="text-3xl font-display font-black mb-4">{event.title}</h3>
+          <p className="font-typewriter text-lg leading-relaxed text-foreground/80">{event.description}</p>
+        </div>
+      </div>
+      <div className="w-12 h-12 rounded-full bg-primary border-4 border-white shadow-xl z-20 flex-shrink-0" />
+      <div className="w-1/2" />
+    </motion.div>
   );
 }
