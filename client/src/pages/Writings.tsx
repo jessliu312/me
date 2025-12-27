@@ -33,52 +33,56 @@ export default function Writings() {
               Failed to load writings.
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
-              {posts?.map((post, i) => (
-                <Link key={post.slug} href={`/writings/${post.slug}`}>
-                  <motion.div
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ delay: i * 0.1 }}
-                    className="group cursor-pointer relative overflow-hidden h-[500px] rounded-[2rem] border border-white/40 bg-white/10 backdrop-blur-md shadow-2xl hover-elevate transition-all flex flex-col"
-                  >
-                    {/* Cover Image */}
-                    <div className="h-64 overflow-hidden relative">
-                      <img 
-                        src={post.coverImage || "/random.png"} 
-                        alt={post.title}
-                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-                      <div className="absolute bottom-4 left-6">
-                         <span className="text-white font-typewriter text-sm font-bold bg-white/20 backdrop-blur-md px-3 py-1 rounded-full border border-white/30">
+            <div className="relative h-[800px] w-full bg-[#d4b08c] rounded-[3rem] p-12 shadow-inner border-[12px] border-[#a07855] overflow-hidden">
+              {/* Cork texture overlay */}
+              <div className="absolute inset-0 opacity-20 pointer-events-none" style={{ backgroundImage: 'radial-gradient(#000 1px, transparent 1px)', backgroundSize: '4px 4px' }} />
+              
+              <div className="relative grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 h-full">
+                {posts?.map((post, i) => (
+                  <Link key={post.slug} href={`/writings/${post.slug}`}>
+                    <motion.div
+                      drag
+                      dragConstraints={{ left: 0, right: 0, top: 0, bottom: 0 }}
+                      initial={{ opacity: 0, rotate: (i % 2 === 0 ? 5 : -5) }}
+                      animate={{ opacity: 1 }}
+                      whileHover={{ scale: 1.05, rotate: 0, zIndex: 10 }}
+                      className="cursor-pointer relative bg-[#fffdf0] p-4 pb-12 shadow-2xl border-b-[3px] border-r-[3px] border-black/10 origin-top h-fit"
+                      style={{
+                        rotate: (i % 2 === 0 ? Math.random() * 5 : -Math.random() * 5),
+                      }}
+                    >
+                      {/* Push Pin */}
+                      <div className="absolute -top-3 left-1/2 -translate-x-1/2 w-6 h-6 rounded-full bg-red-500 shadow-md border border-red-700 z-20">
+                        <div className="absolute top-1 left-1 w-2 h-2 rounded-full bg-white/40" />
+                      </div>
+
+                      {/* Polaroid Style Image */}
+                      <div className="w-full h-48 overflow-hidden mb-4 border-4 border-white">
+                        <img 
+                          src={post.coverImage || "/random.png"} 
+                          alt={post.title}
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+
+                      <div className="space-y-2">
+                        <span className="font-typewriter text-[10px] text-muted-foreground uppercase tracking-widest">
                           {post.publishedAt ? format(new Date(post.publishedAt), 'MMM d, yyyy') : 'Draft'}
                         </span>
-                      </div>
-                    </div>
-
-                    {/* Content Section */}
-                    <div className="p-8 flex-1 flex flex-col justify-between">
-                      <div>
-                        <h2 className="text-3xl font-display font-black text-foreground mb-4 leading-tight group-hover:text-primary transition-colors">
+                        <h2 className="text-xl font-display font-black text-foreground leading-tight">
                           {post.title}
                         </h2>
-                        <p className="font-typewriter text-foreground/70 line-clamp-3 leading-relaxed">
+                        <p className="font-typewriter text-[11px] text-foreground/70 line-clamp-2">
                           {post.summary}
                         </p>
                       </div>
                       
-                      <div className="mt-6 flex items-center gap-2 text-primary font-black uppercase tracking-wider group-hover:gap-4 transition-all">
-                        <span>Read Chapter</span>
-                        <span>&rarr;</span>
-                      </div>
-                    </div>
-
-                    {/* Glare effect on card */}
-                    <div className="absolute top-0 -left-full w-1/2 h-full bg-gradient-to-r from-transparent via-white/10 to-transparent skew-x-12 group-hover:left-full transition-all duration-1000 pointer-events-none" />
-                  </motion.div>
-                </Link>
-              ))}
+                      {/* Glassy Overlay for card */}
+                      <div className="absolute inset-0 bg-white/5 opacity-0 group-hover:opacity-100 backdrop-blur-[1px] transition-opacity" />
+                    </motion.div>
+                  </Link>
+                ))}
+              </div>
             </div>
           )}
         </div>

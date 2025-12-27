@@ -5,10 +5,20 @@ import foreground from "/foreground.png";
 import car from "/car.png";
 
 const bubbles = [
-  { label: "About Me", href: "/about", x: -140, y: -80, size: 110, delay: 0 },
-  { label: "Writings", href: "/writings", x: 140, y: -40, size: 130, delay: 1 },
-  { label: "Contact", href: "/contact", x: 0, y: 130, size: 100, delay: 2 },
+  { label: "About Me", href: "/about", x: -180, y: -120, size: 110, delay: 0 },
+  { label: "Writings", href: "/writings", x: 180, y: -100, size: 130, delay: 1 },
+  { label: "Contact", href: "/contact", x: 0, y: 180, size: 100, delay: 2 },
 ];
+
+const particles = Array.from({ length: 40 }).map((_, i) => ({
+  id: i,
+  x: Math.random() * 100,
+  y: Math.random() * 40 + 50,
+  size: Math.random() * 4 + 2,
+  color: ["#60a5fa", "#ffffff", "#94a3b8"][Math.floor(Math.random() * 3)],
+  duration: Math.random() * 3 + 2,
+  delay: Math.random() * 5,
+}));
 
 export default function Home() {
   return (
@@ -56,16 +66,16 @@ export default function Home() {
           initial={{ opacity: 0, backdropFilter: "blur(0px)" }}
           animate={{ opacity: 1, backdropFilter: "blur(8px)" }}
           transition={{ duration: 1 }}
-          className="p-12 md:p-20 border border-white/30 bg-white/10 rounded-[2rem] shadow-2xl relative overflow-visible"
+          className="p-12 md:p-20 border border-white/40 bg-white/5 rounded-[2rem] shadow-2xl relative overflow-visible backdrop-blur-[2px]"
         >
           {/* Glass Border Accents */}
-          <div className="absolute -inset-2 border border-white/20 rounded-[2.5rem] pointer-events-none" />
+          <div className="absolute -inset-2 border border-white/30 rounded-[2.5rem] pointer-events-none" />
           
           <motion.h1 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1.2, ease: "easeOut" }}
-            className="text-7xl md:text-9xl font-display font-black text-foreground tracking-tighter mb-4 text-center drop-shadow-sm"
+            className="text-7xl md:text-9xl font-display font-black text-foreground tracking-tighter mb-4 text-center drop-shadow-[0_0_15px_rgba(255,255,255,0.5)]"
           >
             Jessica Liu
           </motion.h1>
@@ -85,7 +95,7 @@ export default function Home() {
           {bubbles.map((bubble, i) => (
             <Link key={bubble.href} href={bubble.href}>
               <motion.div
-                className="absolute cursor-pointer pointer-events-auto flex items-center justify-center rounded-full bg-white/20 backdrop-blur-md border border-white/40 shadow-xl group overflow-hidden"
+                className="absolute cursor-pointer pointer-events-auto flex items-center justify-center rounded-full bg-white/10 backdrop-blur-[4px] border border-white/50 shadow-[0_8px_32px_0_rgba(255,255,255,0.2)] group overflow-hidden"
                 style={{
                   width: bubble.size,
                   height: bubble.size,
@@ -103,7 +113,8 @@ export default function Home() {
                 }}
                 whileHover={{ 
                   scale: 1.15,
-                  backgroundColor: "rgba(255, 255, 255, 0.4)",
+                  backgroundColor: "rgba(255, 255, 255, 0.25)",
+                  borderColor: "rgba(255, 255, 255, 0.8)",
                 }}
                 transition={{
                   opacity: { delay: 1.5 + i * 0.2, duration: 0.8 },
@@ -113,8 +124,9 @@ export default function Home() {
                 }}
               >
                 {/* Bubble Glare */}
-                <div className="absolute top-2 left-3 w-1/3 h-1/4 bg-white/40 rounded-full blur-[2px] -rotate-45" />
-                <div className="absolute bottom-2 right-4 w-1/6 h-1/6 bg-white/20 rounded-full blur-[1px]" />
+                <div className="absolute top-1 left-2 w-1/2 h-1/3 bg-white/60 rounded-full blur-[3px] -rotate-45" />
+                <div className="absolute top-2 left-4 w-1/4 h-1/6 bg-white/80 rounded-full blur-[1px] -rotate-45" />
+                <div className="absolute bottom-2 right-4 w-1/4 h-1/4 bg-white/30 rounded-full blur-[2px]" />
                 
                 {/* Float Animation Wrapper */}
                 <motion.div
@@ -141,6 +153,31 @@ export default function Home() {
 
       {/* Random Flourishes */}
       <div className="absolute inset-0 pointer-events-none z-40 overflow-hidden">
+        {particles.map((p) => (
+          <motion.div
+            key={p.id}
+            className="absolute rounded-full"
+            style={{
+              top: `${p.y}%`,
+              left: `${p.x}%`,
+              width: p.size,
+              height: p.size,
+              backgroundColor: p.color,
+              boxShadow: `0 0 10px ${p.color}`,
+            }}
+            animate={{
+              opacity: [0, 0.8, 0],
+              scale: [1, 1.5, 1],
+              y: [0, -20, 0],
+            }}
+            transition={{
+              duration: p.duration,
+              repeat: Infinity,
+              delay: p.delay,
+              ease: "easeInOut",
+            }}
+          />
+        ))}
         {[1, 2, 3].map((id) => (
           <motion.img
             key={id}

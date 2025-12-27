@@ -14,10 +14,11 @@ const timelineEvents = [
 export default function About() {
   const { scrollYProgress } = useScroll();
   const stemHeight = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
+  const yTranslate = useTransform(scrollYProgress, [0, 1], ["0%", "-100%"]);
 
   return (
     <PageTransition>
-      <div className="min-h-[200vh] bg-[#fdfaf5] pb-40">
+      <div className="min-h-[200vh] bg-[#fdfaf5] pb-40 overflow-hidden">
         <Navigation />
         
         <div className="max-w-4xl mx-auto pt-32 px-4">
@@ -28,17 +29,16 @@ export default function About() {
             </p>
           </motion.div>
 
-          <div className="relative flex flex-col items-center">
-            {/* Growing Stalk (Plant.png) */}
-            <div className="absolute top-0 h-full w-4 overflow-hidden flex flex-col items-center">
+          <motion.div 
+            className="relative flex flex-col items-center"
+            style={{ y: yTranslate }}
+          >
+            {/* The Timeline Line */}
+            <div className="absolute top-0 h-full w-1 bg-gradient-to-b from-primary via-primary/50 to-transparent z-0 overflow-hidden">
               <motion.div 
-                className="w-full flex flex-col"
+                className="w-full bg-primary origin-top"
                 style={{ height: stemHeight }}
-              >
-                {Array.from({ length: 10 }).map((_, i) => (
-                  <img key={i} src={plant} className="w-full h-auto object-cover" alt="stalk" />
-                ))}
-              </motion.div>
+              />
             </div>
 
             {/* Timeline Nodes */}
@@ -47,7 +47,7 @@ export default function About() {
                 <TimelineNode key={i} event={event} index={i} />
               ))}
             </div>
-          </div>
+          </motion.div>
         </div>
 
         {/* Flourishes */}
